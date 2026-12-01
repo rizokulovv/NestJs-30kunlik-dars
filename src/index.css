@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/*
+ * Smooth scrolling + offset for sticky header + reading progress bar.
+ */
+html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: 7rem;
+}
+
+/* Custom scrollbar for terminal documentation feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.5);
+}
+
+/* Terminal animations */
+@keyframes terminal-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes terminal-line-enter {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes terminal-pulse-led {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes terminal-scan-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.animate-terminal-blink {
+  animation: terminal-blink 0.9s step-end infinite;
+}
+
+.animate-terminal-line {
+  animation: terminal-line-enter 0.16s ease-out forwards;
+}
+
+.animate-terminal-led {
+  animation: terminal-pulse-led 1.4s ease-in-out infinite;
+}
+
+.animate-terminal-shimmer {
+  animation: terminal-scan-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Reusable terminal card & glow helpers */
+.terminal-card {
+  border-radius: 1rem;
+  border: 1px solid rgb(226 232 240);
+  background-color: #ffffff;
+}
+
+.dark .terminal-card {
+  border-color: rgba(16, 185, 129, 0.22);
+  background-color: rgba(7, 11, 8, 0.92);
+  box-shadow: 0 0 40px -18px rgba(16, 185, 129, 0.22), 0 18px 40px -24px rgba(0, 0, 0, 0.85);
+}
+
+.terminal-subcard {
+  border-radius: 0.75rem;
+  border: 1px solid rgb(226 232 240);
+  background-color: rgb(248 250 252);
+}
+
+.dark .terminal-subcard {
+  border-color: rgba(16, 185, 129, 0.16);
+  background-color: rgba(11, 18, 13, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-terminal-blink,
+  .animate-terminal-line,
+  .animate-terminal-led,
+  .animate-terminal-shimmer {
+    animation: none !important;
+  }
+}
